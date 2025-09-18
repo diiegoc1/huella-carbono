@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Huella de Carbono</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Pantalla de Inicio -->
+        <div id="inicio" class="pantalla">
+            <h1>🌍 Calculadora de Huella de Carbono</h1>
+            <p>
+                La huella de carbono mide la cantidad de gases de efecto invernadero que generamos en nuestras
+                actividades diarias, como transporte, alimentación y consumo de energía.
+                Descubre la tuya y aprende cómo reducir tu impacto ambiental.
+            </p>
+            <button onclick="mostrarFormulario()">Comenzar Test</button>
+        </div>
+
+        <!-- Formulario -->
+        <form id="formulario" class="pantalla oculto">
+            <h2>Responde estas preguntas:</h2>
+
+            <div class="question">
+                <label>1. ¿Cuántos km recorres en auto por semana?</label>
+                <input type="number" id="q1" min="0" placeholder="Ej: 50">
+            </div>
+
+            <div class="question">
+                <label>2. ¿Con qué frecuencia usás transporte público?</label>
+                <select id="q2">
+                    <option value="0">Nunca</option>
+                    <option value="50">1-2 veces por semana</option>
+                    <option value="100">Casi todos los días</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>3. ¿Consumís carne roja?</label>
+                <select id="q3">
+                    <option value="0">Nunca</option>
+                    <option value="200">1-2 veces por semana</option>
+                    <option value="500">Casi todos los días</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>4. ¿Cuánta electricidad consumís al mes (kWh aprox)?</label>
+                <input type="number" id="q4" min="0" placeholder="Ej: 200">
+            </div>
+
+            <div class="question">
+                <label>5. ¿Usás energías renovables?</label>
+                <select id="q5">
+                    <option value="0">Sí</option>
+                    <option value="300">Parcialmente</option>
+                    <option value="600">No</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>6. ¿Cuántos vuelos haces por año?</label>
+                <select id="q6">
+                    <option value="0">Ninguno</option>
+                    <option value="500">1-2 vuelos</option>
+                    <option value="1500">Más de 3 vuelos</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>7. ¿Con qué frecuencia compras productos importados?</label>
+                <select id="q7">
+                    <option value="0">Rara vez</option>
+                    <option value="300">A veces</option>
+                    <option value="700">Muy seguido</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <label>8. ¿Reciclás en tu hogar?</label>
+                <select id="q8">
+                    <option value="0">Siempre</option>
+                    <option value="200">A veces</option>
+                    <option value="500">Nunca</option>
+                </select>
+            </div>
+
+            <button type="submit">Calcular Huella</button>
+        </form>
+
+        <!-- Resultado -->
+        <div id="resultado" class="pantalla oculto">
+            <h2>Tu Resultado</h2>
+            <p id="valorCO2"></p>
+            <p id="clasificacion"></p>
+            <h3>Sugerencias:</h3>
+            <ul id="sugerencias"></ul>
+            <button onclick="reiniciar()">Volver a Empezar</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
